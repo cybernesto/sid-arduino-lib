@@ -413,8 +413,8 @@ void SID::setenvelope(Voice_t *voice)
 
 	osc[n].level_sustain=(voice->SustainRelease>>4)*SUSTAINFACTOR;
 	osc[n].m_attack=MAXLEVEL/AttackRate[voice->AttackDecay>>4];
-	osc[n].m_decay=(MAXLEVEL-osc[n].level_sustain)/DecayReleaseRate[voice->AttackDecay&0x0F];
-	osc[n].m_release=(osc[n].level_sustain)/DecayReleaseRate[voice->SustainRelease&0x0F];
+	osc[n].m_decay=MAXLEVEL/DecayReleaseRate[voice->AttackDecay&0x0F];
+	osc[n].m_release=MAXLEVEL/DecayReleaseRate[voice->SustainRelease&0x0F];
 }
 
 
